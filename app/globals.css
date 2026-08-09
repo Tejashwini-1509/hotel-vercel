@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Young Serif", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
+  @apply bg-rice text-ink font-body antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid #b33a26;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- kolam dot divider (signature) ---------- */
+.kolam {
+  height: 14px;
+  background-image: radial-gradient(circle at 7px 7px, #efa829 2.6px, transparent 3px);
+  background-size: 22px 14px;
+  background-repeat: repeat-x;
+  background-position: center;
+  width: min(220px, 50%);
+  margin: 0 auto;
+}
+
+/* ---------- banana-leaf rib texture ---------- */
+.leaf-texture {
+  position: relative;
+}
+.leaf-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.03) 0 2px,
+    transparent 2px 24px
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ---------- footer kolam edge ---------- */
+.kolam-edge {
+  background-image: radial-gradient(circle at 8px 3px, #efa829 2.4px, transparent 2.9px);
+  background-size: 24px 6px;
+  background-repeat: repeat-x;
+  height: 6px;
+}
+
+/* ---------- tagline ticker ---------- */
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  animation: ticker 26s linear infinite;
+  will-change: transform;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker-track { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- shared component classes ---------- */
+@layer components {
+  .nav-link {
+    @apply rounded-full px-3.5 py-2 text-[0.92rem] font-medium text-rice no-underline transition hover:bg-turmeric/15 hover:text-turmeric;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-transparent px-6 py-3.5 text-[0.97rem] font-semibold no-underline transition hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply btn bg-turmeric text-leaf-deep hover:bg-turmeric-deep;
+  }
+  .btn-secondary {
+    @apply btn bg-leaf-deep text-rice hover:bg-leaf;
+  }
+  .btn-ghost {
+    @apply btn border-leaf-deep bg-transparent text-leaf-deep hover:bg-leaf-deep hover:text-rice;
+  }
+  .btn-outline-light {
+    @apply btn border-rice bg-transparent text-rice hover:bg-rice hover:text-leaf-deep;
+  }
+  .section-eyebrow {
+    @apply mb-3 text-[0.76rem] font-bold uppercase tracking-[0.24em] text-kumkum;
+  }
+}
